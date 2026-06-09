@@ -1,0 +1,22 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    @template local_openaichat/chat_widget
+}}
+<section class="local-openaichat {{#open}}is-open{{/open}}" data-region="local-openaichat" data-courseid="{{courseid}}">
+    <button class="local-openaichat__toggle" type="button" data-action="toggle" aria-expanded="{{#open}}true{{/open}}{{^open}}false{{/open}}" aria-label="{{title}}">
+        <span aria-hidden="true">AI</span>
+    </button>
+    <div class="local-openaichat__panel" data-region="panel">
+        <header class="local-openaichat__header">
+            <h2>{{title}}</h2>
+            <button type="button" data-action="close" aria-label="{{#str}} close, core {{/str}}">×</button>
+        </header>
+        <div class="local-openaichat__messages" data-region="messages" aria-live="polite"></div>
+        <div class="local-openaichat__typing" data-region="typing" hidden>{{typing}}</div>
+        <form class="local-openaichat__form" data-region="form">
+            <textarea rows="2" maxlength="4000" data-region="input" placeholder="{{placeholder}}" required></textarea>
+            <button type="submit">{{send}}</button>
+        </form>
+    </div>
+</section>

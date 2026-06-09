@@ -1,0 +1,39 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+
+namespace local_openaichat\external;
+
+use core_external\external_api;
+use core_external\external_function_parameters;
+use core_external\external_single_structure;
+use core_external\external_value;
+use local_openaichat\repositories\log_repository;
+
+/**
+ * Usage report external function.
+ *
+ * @package    local_openaichat
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class admin_report_usage extends external_api {
+    public static function execute_parameters(): external_function_parameters {
+        return new external_function_parameters([
+            'from' => new external_value(PARAM_INT, 'From timestamp'),
+            'to' => new external_value(PARAM_INT, 'To timestamp'),
+        ]);
+    }
+
+    public static function execute(int $from, int $to): array {
+        self::validate_parameters(self::execute_parameters(), ['from' => $from, 'to' => $to]);
+        self::validate_context(\context_system::instance());
+        require_capability('local/openaichat:viewreports', \context_system::instance());
+        return (new log_repository())->usage_summary($from, $to);
+    }
+
+    public static function execute_returns(): external_single_structure {
+        return new external_single_structure([
+            'activeusers' => new external_value(PARAM_INT, 'Active users'),
+            'questions' => new external_value(PARAM_INT, 'Questions'),
+        ]);
+    }
+}

@@ -1,0 +1,159 @@
+.local-openaichat {
+    --oai-bg: #f8faf8;
+    --oai-panel: #ffffff;
+    --oai-ink: #17211b;
+    --oai-muted: #5d6b63;
+    --oai-line: #d9e2dc;
+    --oai-accent: #147d64;
+    --oai-user: #e8f4ef;
+    --oai-assistant: #f3f0e8;
+    bottom: 1.25rem;
+    position: fixed;
+    right: 1.25rem;
+    z-index: 1050;
+}
+
+.local-openaichat__toggle {
+    align-items: center;
+    background: var(--oai-accent);
+    border: 0;
+    border-radius: 999px;
+    box-shadow: 0 12px 28px rgba(20, 125, 100, .32);
+    color: #fff;
+    display: flex;
+    font-weight: 700;
+    height: 3.5rem;
+    justify-content: center;
+    width: 3.5rem;
+}
+
+.local-openaichat__panel {
+    background: var(--oai-panel);
+    border: 1px solid var(--oai-line);
+    border-radius: .5rem;
+    bottom: 4.5rem;
+    box-shadow: 0 20px 60px rgba(23, 33, 27, .18);
+    color: var(--oai-ink);
+    display: none;
+    flex-direction: column;
+    height: min(34rem, calc(100vh - 7rem));
+    overflow: hidden;
+    position: absolute;
+    right: 0;
+    width: min(24rem, calc(100vw - 2rem));
+}
+
+.local-openaichat.is-open .local-openaichat__panel {
+    display: flex;
+}
+
+.local-openaichat__header {
+    align-items: center;
+    background: linear-gradient(135deg, #f8faf8, #e5f1ea);
+    border-bottom: 1px solid var(--oai-line);
+    display: flex;
+    justify-content: space-between;
+    padding: .85rem 1rem;
+}
+
+.local-openaichat__header h2 {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.local-openaichat__header button {
+    background: transparent;
+    border: 0;
+    color: var(--oai-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.local-openaichat__messages {
+    background: var(--oai-bg);
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+}
+
+.local-openaichat__message {
+    border-radius: .5rem;
+    margin-bottom: .75rem;
+    max-width: 92%;
+    padding: .75rem .85rem;
+    white-space: normal;
+}
+
+.local-openaichat__message--user {
+    background: var(--oai-user);
+    margin-left: auto;
+}
+
+.local-openaichat__message--assistant {
+    background: var(--oai-assistant);
+}
+
+.local-openaichat__message pre {
+    background: #18201c;
+    border-radius: .35rem;
+    color: #f4f7f5;
+    overflow-x: auto;
+    padding: .75rem;
+}
+
+.local-openaichat__typing {
+    color: var(--oai-muted);
+    font-size: .85rem;
+    padding: .5rem 1rem;
+}
+
+.local-openaichat__form {
+    border-top: 1px solid var(--oai-line);
+    display: grid;
+    gap: .5rem;
+    grid-template-columns: 1fr auto;
+    padding: .75rem;
+}
+
+.local-openaichat__form textarea {
+    border: 1px solid var(--oai-line);
+    border-radius: .4rem;
+    min-height: 2.75rem;
+    padding: .55rem .65rem;
+    resize: vertical;
+}
+
+.local-openaichat__form button {
+    align-self: end;
+    background: var(--oai-accent);
+    border: 0;
+    border-radius: .4rem;
+    color: #fff;
+    font-weight: 700;
+    padding: .6rem .85rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .local-openaichat {
+        --oai-bg: #131815;
+        --oai-panel: #1d2420;
+        --oai-ink: #eff6f1;
+        --oai-muted: #aebbb3;
+        --oai-line: #344139;
+        --oai-user: #173c33;
+        --oai-assistant: #2b2a22;
+    }
+}
+
+@media (max-width: 520px) {
+    .local-openaichat {
+        bottom: .75rem;
+        right: .75rem;
+    }
+
+    .local-openaichat__panel {
+        bottom: 4.25rem;
+        height: min(36rem, calc(100vh - 6rem));
+        width: calc(100vw - 1.5rem);
+    }
+}
