@@ -10,10 +10,10 @@
     <div class="local-openaichat__panel" data-region="panel">
         <header class="local-openaichat__header">
             <h2>{{title}}</h2>
-            <button type="button" data-action="close" aria-label="{{#str}} close, core {{/str}}">×</button>
+            <button type="button" data-action="close" aria-label="{{#str}} close, local_openaichat {{/str}}">×</button>
         </header>
         <div class="local-openaichat__messages" data-region="messages" aria-live="polite"></div>
-        <div class="local-openaichat__typing" data-region="typing" hidden>{{typing}}</div>
+        <div class="local-openaichat__typing" data-region="typing" style="display: none;">{{typing}}</div>
         <form class="local-openaichat__form" data-region="form">
             <textarea rows="2" maxlength="4000" data-region="input" placeholder="{{placeholder}}" required></textarea>
             <button type="submit">{{send}}</button>

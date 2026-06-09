@@ -19,6 +19,7 @@ define(['core/ajax', 'core/notification', 'local_openaichat/message_list'], func
         const form = root.querySelector('[data-region="form"]');
         const input = root.querySelector('[data-region="input"]');
         const typing = root.querySelector('[data-region="typing"]');
+        typing.style.display = 'none';
 
         root.querySelector('[data-action="toggle"]').addEventListener('click', () => {
             setOpen(root, config.courseid, !root.classList.contains('is-open'));
@@ -33,13 +34,14 @@ define(['core/ajax', 'core/notification', 'local_openaichat/message_list'], func
         form.addEventListener('submit', event => {
             event.preventDefault();
             const value = input.value.trim();
+            typing.style.display = 'none';
             if (!value) {
                 return;
             }
 
             input.value = '';
             input.disabled = true;
-            typing.hidden = false;
+            typing.style.display = '';
             MessageList.add(messages, 'user', value);
 
             call('local_openaichat_send_message', {
@@ -48,12 +50,14 @@ define(['core/ajax', 'core/notification', 'local_openaichat/message_list'], func
                 sesskey: config.sesskey
             }).then(response => {
                 MessageList.add(messages, 'assistant', response.answer);
+                input.disabled = false;
+                typing.style.display = 'none';
+                input.focus();
             }).catch(error => {
                 Notification.exception(error);
                 MessageList.add(messages, 'assistant', 'The assistant could not respond right now. Please try again.');
-            }).finally(() => {
                 input.disabled = false;
-                typing.hidden = true;
+                typing.style.display = 'none';
                 input.focus();
             });
         });

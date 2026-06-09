@@ -27,13 +27,17 @@ class rag_service {
     }
 
     public function retrieve(int $courseid, string $question): array {
+        if (!$this->config->indexing_enabled()) {
+            return ['context' => '', 'chunks' => [], 'confidence' => 0, 'degraded' => true, 'disabled' => true];
+        }
+
         if (!$this->config->pgvector_available()) {
-            return ['context' => '', 'chunks' => [], 'confidence' => 0, 'degraded' => true];
+            return ['context' => '', 'chunks' => [], 'confidence' => 0, 'degraded' => true, 'disabled' => false];
         }
 
         $embedding = $this->client->create_embedding($question);
         if (!$embedding) {
-            return ['context' => '', 'chunks' => [], 'confidence' => 0, 'degraded' => false];
+            return ['context' => '', 'chunks' => [], 'confidence' => 0, 'degraded' => false, 'disabled' => false];
         }
 
         $records = $this->documents->semantic_search($courseid, $embedding, $this->config->top_k());
@@ -55,6 +59,6 @@ class rag_service {
             $confidence = max($confidence, $similarity);
         }
 
-        return ['context' => trim($context), 'chunks' => $chunks, 'confidence' => $confidence, 'degraded' => false];
+        return ['context' => trim($context), 'chunks' => $chunks, 'confidence' => $confidence, 'degraded' => false, 'disabled' => false];
     }
 }

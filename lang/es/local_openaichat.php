@@ -32,6 +32,7 @@ $string['chat:title'] = 'Asistente del curso';
 $string['chat:placeholder'] = 'Pregunta sobre este curso...';
 $string['chat:typing'] = 'El asistente está escribiendo...';
 $string['chat:error'] = 'El asistente no pudo responder ahora. Inténtalo de nuevo.';
+$string['close'] = 'Cerrar';
 $string['send'] = 'Enviar';
 $string['reports'] = 'Reportes del chat OpenAI';
 $string['report:activeusers'] = 'Usuarios activos';

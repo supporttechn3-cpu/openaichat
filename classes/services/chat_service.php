@@ -15,6 +15,9 @@ use local_openaichat\repositories\log_repository;
  */
 class chat_service {
     private const FALLBACK = 'I could not find enough information in the course materials to answer that question.';
+    private const NO_CONTEXT = 'Todavía no tengo materiales del curso disponibles para consultar. Puedo saludarte y explicarte cómo funciono, pero para responder preguntas sobre el contenido del curso necesito que la indexación esté habilitada y que el curso haya sido reindexado.';
+    private const GREETING = '¡Hola! Soy el asistente del curso. Puedo ayudarte a orientarte, explicar cómo puedo trabajar contigo y, cuando los materiales del curso estén indexados, responder preguntas usando únicamente ese contenido.';
+    private const HELP = 'Puedo ayudarte de estas formas: responder preguntas basadas en los materiales indexados del curso, resumir o aclarar conceptos del contenido disponible, guiarte con preguntas para estudiar y explicar temas paso a paso. No invento información, no uso contenido externo cuando no hay contexto del curso y no resuelvo directamente evaluaciones o tareas calificadas.';
 
     /** @var config_service */
     private $config;
@@ -53,17 +56,18 @@ class chat_service {
 
         $retrieval = $this->rag->retrieve($courseid, $question);
         if ($retrieval['context'] === '') {
-            $status = !empty($retrieval['degraded']) ? 'degraded' : 'unanswered';
-            $this->conversations->add_message($conversationid, null, 'assistant', self::FALLBACK, 0, ['status' => $status]);
+            $status = !empty($retrieval['disabled']) ? 'indexingdisabled' : (!empty($retrieval['degraded']) ? 'degraded' : 'unanswered');
+            $answer = $this->answer_without_context($question);
+            $this->conversations->add_message($conversationid, null, 'assistant', $answer, 0, ['status' => $status]);
             $this->logs->log((object)[
                 'userid' => $userid,
                 'courseid' => $courseid,
                 'question' => $question,
-                'answer' => self::FALLBACK,
+                'answer' => $answer,
                 'confidence' => 0,
                 'status' => $status,
             ]);
-            return ['answer' => self::FALLBACK, 'conversationid' => $conversationid, 'confidence' => 0, 'status' => $status];
+            return ['answer' => $answer, 'conversationid' => $conversationid, 'confidence' => 0, 'status' => $status];
         }
 
         $messages = $this->build_messages($courseid, $userid, $conversationid, $question, $retrieval['context']);
@@ -121,5 +125,21 @@ class chat_service {
         }
 
         return $messages;
+    }
+
+    private function answer_without_context(string $question): string {
+        $normalised = \core_text::strtolower(trim($question));
+        $normalised = preg_replace('/[^\p{L}\p{N}\s]/u', '', $normalised);
+        $normalised = preg_replace('/\s+/u', ' ', (string)$normalised);
+
+        if (preg_match('/^(hola|hello|hi|buenas|buenos dias|buenas tardes|buenas noches)$/u', $normalised)) {
+            return self::GREETING;
+        }
+
+        if (preg_match('/(que puedes hacer|en que me puedes ayudar|en que puedes ayudar|como me ayudas|para que sirves|que haces|ayuda)/u', $normalised)) {
+            return self::HELP;
+        }
+
+        return self::NO_CONTEXT;
     }
 }
