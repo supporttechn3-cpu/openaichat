@@ -22,7 +22,11 @@ class reindex_course_content extends \core\task\scheduled_task {
         global $DB;
 
         $queue = new queue_repository();
-        (new config_service())->refresh_pgvector_state();
+        $config = new config_service();
+        if (!$config->indexing_enabled()) {
+            return;
+        }
+        $config->refresh_pgvector_state();
         $indexer = new indexing_service();
 
         foreach ($queue->pending(100) as $item) {

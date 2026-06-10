@@ -45,4 +45,14 @@ class conversation_repository {
         $records = $DB->get_records('local_openaichat_messages', ['conversationid' => $conversationid], 'timecreated DESC, id DESC', '*', 0, $limit);
         return array_reverse($records);
     }
+
+    public function clear_for_user_course(int $userid, int $courseid): void {
+        global $DB;
+
+        $conversations = $DB->get_records('local_openaichat_conversations', ['userid' => $userid, 'courseid' => $courseid]);
+        foreach ($conversations as $conversation) {
+            $DB->delete_records('local_openaichat_messages', ['conversationid' => $conversation->id]);
+            $DB->delete_records('local_openaichat_conversations', ['id' => $conversation->id]);
+        }
+    }
 }

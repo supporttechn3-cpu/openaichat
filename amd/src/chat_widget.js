@@ -21,15 +21,40 @@ define(['core/ajax', 'core/notification', 'local_openaichat/message_list'], func
         const typing = root.querySelector('[data-region="typing"]');
         typing.style.display = 'none';
 
+        const resetComposer = () => {
+            input.disabled = false;
+            typing.style.display = 'none';
+            input.focus();
+        };
+
         root.querySelector('[data-action="toggle"]').addEventListener('click', () => {
             setOpen(root, config.courseid, !root.classList.contains('is-open'));
         });
         root.querySelector('[data-action="close"]').addEventListener('click', () => setOpen(root, config.courseid, false));
+        root.querySelector('[data-action="clear"]').addEventListener('click', () => {
+            call('local_openaichat_clear_history', {
+                courseid: config.courseid,
+                sesskey: config.sesskey
+            }).then(() => {
+                MessageList.clear(messages);
+                resetComposer();
+            }).catch(error => {
+                Notification.exception(error);
+                resetComposer();
+            });
+        });
 
         call('local_openaichat_get_history', {courseid: config.courseid}).then(history => {
             MessageList.clear(messages);
             history.forEach(item => MessageList.add(messages, item.role, item.message));
         }).catch(Notification.exception);
+
+        input.addEventListener('keydown', event => {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                form.dispatchEvent(new Event('submit', {cancelable: true}));
+            }
+        });
 
         form.addEventListener('submit', event => {
             event.preventDefault();
@@ -50,15 +75,11 @@ define(['core/ajax', 'core/notification', 'local_openaichat/message_list'], func
                 sesskey: config.sesskey
             }).then(response => {
                 MessageList.add(messages, 'assistant', response.answer);
-                input.disabled = false;
-                typing.style.display = 'none';
-                input.focus();
+                resetComposer();
             }).catch(error => {
                 Notification.exception(error);
                 MessageList.add(messages, 'assistant', 'The assistant could not respond right now. Please try again.');
-                input.disabled = false;
-                typing.style.display = 'none';
-                input.focus();
+                resetComposer();
             });
         });
     };

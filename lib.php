@@ -11,7 +11,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * Returns the course context only for real course or module pages.
+ * Backwards-compatible helper for older cached callbacks.
  *
  * @return context_course|null
  */

@@ -1,12 +1,12 @@
 .local-openaichat {
-    --oai-bg: #f8faf8;
+    --oai-bg: #ffffff;
     --oai-panel: #ffffff;
     --oai-ink: #17211b;
     --oai-muted: #5d6b63;
-    --oai-line: #d9e2dc;
-    --oai-accent: #147d64;
-    --oai-user: #e8f4ef;
-    --oai-assistant: #f3f0e8;
+    --oai-line: #e3d9ea;
+    --oai-accent: #561682;
+    --oai-user: #f0e7f6;
+    --oai-assistant: #f6f4f8;
     bottom: 1.25rem;
     position: fixed;
     right: 1.25rem;
@@ -18,7 +18,7 @@
     background: var(--oai-accent);
     border: 0;
     border-radius: 999px;
-    box-shadow: 0 12px 28px rgba(20, 125, 100, .32);
+    box-shadow: 0 12px 28px rgba(86, 22, 130, .28);
     color: #fff;
     display: flex;
     font-weight: 700;
@@ -49,24 +49,43 @@
 
 .local-openaichat__header {
     align-items: center;
-    background: linear-gradient(135deg, #f8faf8, #e5f1ea);
+    background: #561682;
     border-bottom: 1px solid var(--oai-line);
+    color: #fff;
     display: flex;
     justify-content: space-between;
     padding: .85rem 1rem;
 }
 
 .local-openaichat__header h2 {
+    color: #fff;
     font-size: 1rem;
     margin: 0;
+}
+
+.local-openaichat__actions {
+    align-items: center;
+    display: flex;
+    gap: .45rem;
 }
 
 .local-openaichat__header button {
     background: transparent;
     border: 0;
-    color: var(--oai-muted);
-    font-size: 1.5rem;
+    color: #fff;
+    font-size: .9rem;
     line-height: 1;
+    opacity: .9;
+}
+
+.local-openaichat__header button[data-action="close"] {
+    font-size: 1.5rem;
+}
+
+.local-openaichat__header button:hover,
+.local-openaichat__header button:focus {
+    opacity: 1;
+    text-decoration: underline;
 }
 
 .local-openaichat__messages {
@@ -135,13 +154,13 @@
 
 @media (prefers-color-scheme: dark) {
     .local-openaichat {
-        --oai-bg: #131815;
-        --oai-panel: #1d2420;
-        --oai-ink: #eff6f1;
-        --oai-muted: #aebbb3;
-        --oai-line: #344139;
-        --oai-user: #173c33;
-        --oai-assistant: #2b2a22;
+        --oai-bg: #ffffff;
+        --oai-panel: #ffffff;
+        --oai-ink: #17211b;
+        --oai-muted: #5d6b63;
+        --oai-line: #e3d9ea;
+        --oai-user: #f0e7f6;
+        --oai-assistant: #f6f4f8;
     }
 }
 

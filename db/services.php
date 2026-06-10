@@ -27,6 +27,14 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/openaichat:use',
     ],
+    'local_openaichat_clear_history' => [
+        'classname' => 'local_openaichat\external\clear_history',
+        'methodname' => 'execute',
+        'description' => 'Clear the current user chat history for a course.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/openaichat:use',
+    ],
     'local_openaichat_toggle_widget_state' => [
         'classname' => 'local_openaichat\external\toggle_widget_state',
         'methodname' => 'execute',

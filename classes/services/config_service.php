@@ -63,7 +63,7 @@ class config_service {
     }
 
     public function indexing_enabled(): bool {
-        return (bool)get_config('local_openaichat', 'enableindexing');
+        return false;
     }
 
     public function pgvector_available(): bool {

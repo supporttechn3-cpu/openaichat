@@ -4,6 +4,7 @@
 namespace local_openaichat\observers;
 
 use local_openaichat\repositories\queue_repository;
+use local_openaichat\services\config_service;
 
 /**
  * Queues content indexing when course modules change.
@@ -25,7 +26,7 @@ class course_module_observer {
     }
 
     private static function enqueue(\core\event\base $event, string $action): void {
-        if (!get_config('local_openaichat', 'enableindexing')) {
+        if (!(new config_service())->indexing_enabled()) {
             return;
         }
         (new queue_repository())->enqueue((int)$event->courseid, (int)$event->contextinstanceid, $action);

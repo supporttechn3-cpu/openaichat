@@ -40,7 +40,7 @@ class hook_callbacks {
             return;
         }
 
-        $context = local_openaichat_get_page_course_context();
+        $context = self::get_page_course_context();
         if (!$context || !has_capability('local/openaichat:use', $context)) {
             return;
         }
@@ -52,5 +52,36 @@ class hook_callbacks {
         ]]);
         $renderable = new \local_openaichat\output\chat_widget($courseid, get_user_preferences('local_openaichat_widget_open', 0, $USER));
         $hook->add_html($OUTPUT->render_from_template('local_openaichat/chat_widget', $renderable->export_for_template($OUTPUT)));
+    }
+
+    /**
+     * Returns the course context only for real course or module pages.
+     *
+     * @return context_course|null
+     */
+    private static function get_page_course_context(): ?\context_course {
+        global $COURSE, $PAGE;
+
+        if (empty($COURSE->id) || (int)$COURSE->id === SITEID) {
+            return null;
+        }
+
+        $pagetype = (string)$PAGE->pagetype;
+        $path = $PAGE->url ? $PAGE->url->get_path() : '';
+        $iscoursepage = (
+            strpos($pagetype, 'course-view-') === 0 ||
+            strpos($pagetype, 'mod-') === 0 ||
+            preg_match('#/(course|mod)/#', $path) === 1
+        );
+
+        if (!$iscoursepage && !empty($PAGE->context)) {
+            $iscoursepage = in_array($PAGE->context->contextlevel, [CONTEXT_COURSE, CONTEXT_MODULE], true);
+        }
+
+        if (!$iscoursepage) {
+            return null;
+        }
+
+        return \context_course::instance((int)$COURSE->id, IGNORE_MISSING) ?: null;
     }
 }
